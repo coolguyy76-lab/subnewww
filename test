@@ -1,73 +1,154 @@
-[
 {
+  "dns": {
+    "servers": [
+      "https://common.dot.dns.yandex.net/dns-query",
+      "8.8.8.8",
+      "localhost"
+    ]
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": true
+      },
+      "tag": "local-socks"
+    }
+  ],
+  "log": {
+    "loglevel": "Warning"
+  },
   "outbounds": [
     {
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "50.7.177.230",
+            "address": "vpn2.subghg.ru",
             "port": 443,
             "users": [
               {
-                "id": "7b3ec25b-7cd2-4502-9a95-05e914909170",
                 "encryption": "none",
-                "flow": "xtls-rprx-vision"
+                "id": "f31bf36e-9d8d-4ba5-b1cd-62b0d693ef8c"
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "fingerprint": "firefox",
-          "serverName": "nl.novaboostervps.pro",
-          "publicKey": "Io3RTdOBFSDsIiaSn95-sWsXh2n6EFeZfZg0P_kKRR8",
-          "shortId": "9d7c0e2a",
-          "spiderX": ""
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ],
+          "fingerprint": "chrome",
+          "serverName": "vpn2.subghg.ru"
+        },
+        "xhttpSettings": {
+          "extra": {
+            "uplinkHTTPMethod": "GET",
+            "xPaddingHeader": "X-Cache",
+            "xPaddingKey": "_dc",
+            "xPaddingMethod": "tokenish",
+            "xPaddingObfsMode": true,
+            "xPaddingPlacement": "queryInHeader"
+          },
+          "host": "vpn2.subghg.ru",
+          "mode": "packet-up",
+          "path": "/xhttp-2c0fd128afdeb9f6dd4d927b4934efe4ff9d8db2"
         }
       },
-      "tag": "Netherlands-Direct"
-    }
-  ]
-},
-{
-  "outbounds": [
+      "tag": "vpn"
+    },
     {
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "95.163.250.109",
-            "port": 8443,
-            "users": [
-              {
-                "id": "7b3ec25b-7cd2-4502-9a95-05e914909170",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "fingerprint": "firefox",
-          "serverName": "gp.x5.ru",
-          "publicKey": "gngRrRx0T45hibo2PI0Kj1AKx8SdwgixfPWVBBGBJyo",
-          "shortId": "c6cb2993819a9920",
-          "spiderX": ""
-        }
-      },
-      "tag": "LTE-1-Russia"
+      "protocol": "freedom",
+      "settings": {},
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "settings": {},
+      "tag": "block"
     }
-  ]
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "domain": [
+          "geosite:private"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "domain": [
+          "domain:ozon.ru",
+          "domain:ozon.com",
+          "domain:ozonru.online",
+          "domain:wildberries.ru",
+          "domain:wb.ru",
+          "domain:wbbasket.ru",
+          "domain:yandex.ru",
+          "domain:yandex.net",
+          "domain:yandex.com",
+          "domain:ya.ru",
+          "domain:yandexcloud.net",
+          "domain:mail.ru",
+          "domain:vk.com",
+          "domain:vk.ru",
+          "domain:vkontakte.ru",
+          "domain:sberbank.ru",
+          "domain:sber.ru",
+          "domain:vtb.ru",
+          "domain:alfabank.ru",
+          "domain:tinkoff.ru",
+          "domain:tbank.ru",
+          "domain:gosuslugi.ru",
+          "domain:mos.ru",
+          "domain:nalog.ru",
+          "domain:nalog.gov.ru",
+          "domain:avito.ru",
+          "domain:2gis.ru",
+          "domain:2gis.com",
+          "domain:cian.ru",
+          "domain:dns-shop.ru",
+          "domain:mvideo.ru",
+          "domain:rutube.ru",
+          "domain:kinopoisk.ru",
+          "domain:ivi.ru",
+          "domain:megafon.ru",
+          "domain:mts.ru",
+          "domain:beeline.ru",
+          "domain:tele2.ru",
+          "domain:rzd.ru",
+          "domain:aeroflot.ru",
+          "domain:s7.ru",
+          "domain:pochta.ru",
+          "domain:cdek.ru",
+          "domain:hh.ru"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "ip": [
+          "geoip:ru",
+          "geoip:private"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "network": "tcp,udp",
+        "outboundTag": "vpn",
+        "type": "field"
+      }
+    ]
+  }
 }
-]
-
