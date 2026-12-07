@@ -1,173 +1,544 @@
-[ 
+[
 {
-  "remarks": "Основной",
-  "dns": {
-    "servers": [
-      "https://common.dot.dns.yandex.net/dns-query",
-      "8.8.8.8",
-      "localhost"
+  "burstObservatory" : {
+    "pingConfig" : {
+      "destination" : "https:\/\/www.gstatic.com\/generate_204",
+      "httpMethod" : "GET",
+      "interval" : "2m",
+      "sampling" : 1,
+      "timeout" : "4s"
+    },
+    "subjectSelector" : [
+      "proxy",
+      "bypass"
     ]
   },
-  "inbounds": [
+  "dns" : {
+    "queryStrategy" : "UseIPv4",
+    "servers" : [
+      "9.9.9.9",
+      "149.112.112.112"
+    ]
+  },
+  "geoip" : "geoip.dat",
+  "geosite" : "geosite.dat",
+  "inbounds" : [
     {
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
+      "listen" : "127.0.0.1",
+      "port" : 10808,
+      "protocol" : "socks",
+      "settings" : {
+        "auth" : "noauth",
+        "udp" : true
       },
-      "tag": "local-socks"
+      "sniffing" : {
+        "destOverride" : [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled" : true,
+        "routeOnly" : false
+      },
+      "tag" : "socks"
+    },
+    {
+      "listen" : "127.0.0.1",
+      "port" : 10809,
+      "protocol" : "http",
+      "settings" : {
+        "allowTransparent" : false
+      },
+      "sniffing" : {
+        "destOverride" : [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled" : true,
+        "routeOnly" : false
+      },
+      "tag" : "http"
     }
   ],
-  "log": {
-    "access": "/private/var/mobile/Containers/Shared/AppGroup/F8405F64-DDB8-4AE4-AB1A-6DE03B246C8E/Library/Application Support/Xray/logs/access.log",
-    "dnsLog": true,
-    "loglevel": "Warning"
+  "log" : {
+    "access" : "\/private\/var\/mobile\/Containers\/Shared\/AppGroup\/F8405F64-DDB8-4AE4-AB1A-6DE03B246C8E\/Library\/Application Support\/Xray\/logs\/access.log",
+    "dnsLog" : true,
+    "loglevel" : "Warning"
   },
-  "outbounds": [
+  "meta" : {
+    "serverDescription" : "Если нестабилен моб. интернет"
+  },
+  "outbounds" : [
     {
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
           {
-            "address": "edge-vpn.subghg.ru",
-            "port": 443,
-            "users": [
+            "address" : "api.vk-proxy.com",
+            "port" : 443,
+            "users" : [
               {
-                "encryption": "none",
-                "id": "3434dcdc-4639-440e-b2e9-9f3000c9a5c6"
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
               }
             ]
           }
         ]
       },
-      "streamSettings": {
-        "network": "xhttp",
-        "security": "tls",
-        "tlsSettings": {
-          "allowInsecure": false,
-          "alpn": [
-            "h2",
-            "http/1.1"
-          ],
-          "fingerprint": "chrome",
-          "serverName": "edge-vpn.subghg.ru"
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "",
+          "multiMode" : false,
+          "serviceName" : "grpc"
         },
-        "xhttpSettings": {
-          "extra": {
-            "uplinkHTTPMethod": "GET",
-            "xPaddingHeader": "X-Cache",
-            "xPaddingKey": "_dc",
-            "xPaddingMethod": "tokenish",
-            "xPaddingObfsMode": true,
-            "xPaddingPlacement": "queryInHeader"
-          },
-          "host": "edge-vpn.subghg.ru",
-          "mode": "packet-up",
-          "path": "/xhttp-779a144df0d744061bbe69528c0bf6fc2383dd17ecbc43cf"
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "CPVSeYSQDWbTBHJchIGcHo10jLPp8MVB1zHGdEv0H1A",
+          "serverName" : "yk83plzd-fr16qn.se.vk-proxy.com",
+          "shortId" : "68d50a614c39f35f"
+        },
+        "security" : "reality"
+      },
+      "tag" : "proxy"
+    },
+    {
+      "protocol" : "hysteria",
+      "settings" : {
+        "address" : "yk83plzd-fr16qn.se.vk-proxy.com",
+        "port" : 9443,
+        "version" : 2
+      },
+      "streamSettings" : {
+        "finalmask" : {
+          "quicParams" : {
+            "congestion" : "bbr",
+            "debug" : false
+          }
+        },
+        "hysteriaSettings" : {
+          "auth" : "5b09923c-6c4f-42a8-9887-87d7a40845e1",
+          "version" : 2
+        },
+        "network" : "hysteria",
+        "security" : "tls",
+        "tlsSettings" : {
+          "alpn" : [
+            "h3"
+          ],
+          "enableSessionResumption" : false,
+          "fingerprint" : "firefox",
+          "serverName" : "yk83plzd-fr16qn.se.vk-proxy.com"
         }
       },
-      "tag": "vpn"
+      "tag" : "proxy-2"
     },
     {
-      "protocol": "freedom",
-      "settings": {},
-      "tag": "direct"
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "api.vk-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "",
+          "multiMode" : false,
+          "serviceName" : "grpc"
+        },
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "lK6sh9C8_n5I-EA-UhX5UFbs3uJyES193uM79crOnRE",
+          "serverName" : "p9fb3ktn-2vc8qx.lt.vk-proxy.com",
+          "shortId" : "1ff4b8698ffdf662"
+        },
+        "security" : "reality"
+      },
+      "tag" : "proxy-3"
     },
     {
-      "protocol": "blackhole",
-      "settings": {},
-      "tag": "block"
+      "protocol" : "hysteria",
+      "settings" : {
+        "address" : "p9fb3ktn-2vc8qx.lt.vk-proxy.com",
+        "port" : 9443,
+        "version" : 2
+      },
+      "streamSettings" : {
+        "finalmask" : {
+          "quicParams" : {
+            "congestion" : "bbr",
+            "debug" : false
+          }
+        },
+        "hysteriaSettings" : {
+          "auth" : "5b09923c-6c4f-42a8-9887-87d7a40845e1",
+          "version" : 2
+        },
+        "network" : "hysteria",
+        "security" : "tls",
+        "tlsSettings" : {
+          "alpn" : [
+            "h3"
+          ],
+          "enableSessionResumption" : false,
+          "fingerprint" : "firefox",
+          "serverName" : "p9fb3ktn-2vc8qx.lt.vk-proxy.com"
+        }
+      },
+      "tag" : "proxy-4"
+    },
+    {
+      "protocol" : "hysteria",
+      "settings" : {
+        "address" : "n4wt6bcr-9kp2vm.nl.vk-proxy.com",
+        "port" : 9443,
+        "version" : 2
+      },
+      "streamSettings" : {
+        "finalmask" : {
+          "quicParams" : {
+            "congestion" : "bbr",
+            "debug" : false
+          }
+        },
+        "hysteriaSettings" : {
+          "auth" : "5b09923c-6c4f-42a8-9887-87d7a40845e1",
+          "version" : 2
+        },
+        "network" : "hysteria",
+        "security" : "tls",
+        "tlsSettings" : {
+          "alpn" : [
+            "h3"
+          ],
+          "enableSessionResumption" : false,
+          "fingerprint" : "firefox",
+          "serverName" : "n4wt6bcr-9kp2vm.nl.vk-proxy.com"
+        }
+      },
+      "tag" : "proxy-5"
+    },
+    {
+      "protocol" : "hysteria",
+      "settings" : {
+        "address" : "usa.vk-proxy.com",
+        "port" : 9443,
+        "version" : 2
+      },
+      "streamSettings" : {
+        "finalmask" : {
+          "quicParams" : {
+            "congestion" : "bbr",
+            "debug" : false
+          }
+        },
+        "hysteriaSettings" : {
+          "auth" : "5b09923c-6c4f-42a8-9887-87d7a40845e1",
+          "version" : 2
+        },
+        "network" : "hysteria",
+        "security" : "tls",
+        "tlsSettings" : {
+          "alpn" : [
+            "h3"
+          ],
+          "enableSessionResumption" : false,
+          "fingerprint" : "firefox",
+          "serverName" : "usa.vk-proxy.com"
+        }
+      },
+      "tag" : "proxy-6"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "api.vk-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "",
+          "multiMode" : false,
+          "serviceName" : "grpc"
+        },
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "2JauwufHBlsq3LxJmbdipG2fzZ-SGIvSxEShJyvdrzU",
+          "serverName" : "zx81qm4d-h7r3ws.usa.vk-proxy.com",
+          "shortId" : "7316c3b083fcae70"
+        },
+        "security" : "reality"
+      },
+      "tag" : "proxy-7"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "icmp.balalayka-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "xtls-rprx-vision",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "jNXe7N-_v4TM7e9yb53R2Mxibaz8NLTWLjAj8bdbzmY",
+          "serverName" : "yk83plzd-fr16qn.se.vk-proxy.com",
+          "shortId" : "09a8592794dd225c"
+        },
+        "security" : "reality",
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "bypass"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "icmp.balalayka-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "xtls-rprx-vision",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "jNXe7N-_v4TM7e9yb53R2Mxibaz8NLTWLjAj8bdbzmY",
+          "serverName" : "bw52tqxr-vm73kd.de.vk-proxy.com",
+          "shortId" : "09a8592794dd225c"
+        },
+        "security" : "reality",
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "bypass-2"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "icmp.balalayka-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "xtls-rprx-vision",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "jNXe7N-_v4TM7e9yb53R2Mxibaz8NLTWLjAj8bdbzmY",
+          "serverName" : "n4wt6bcr-9kp2vm.nl.vk-proxy.com",
+          "shortId" : "09a8592794dd225c"
+        },
+        "security" : "reality",
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "bypass-3"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "icmp.balalayka-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "xtls-rprx-vision",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "jNXe7N-_v4TM7e9yb53R2Mxibaz8NLTWLjAj8bdbzmY",
+          "serverName" : "p9fb3ktn-2vc8qx.lt.vk-proxy.com",
+          "shortId" : "09a8592794dd225c"
+        },
+        "security" : "reality",
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "bypass-4"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "icmp.balalayka-proxy.com",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "xtls-rprx-vision",
+                "id" : "5b09923c-6c4f-42a8-9887-87d7a40845e1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "jNXe7N-_v4TM7e9yb53R2Mxibaz8NLTWLjAj8bdbzmY",
+          "serverName" : "zx81qm4d-h7r3ws.usa.vk-proxy.com",
+          "shortId" : "09a8592794dd225c"
+        },
+        "security" : "reality",
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "bypass-5"
+    },
+    {
+      "protocol" : "freedom",
+      "tag" : "direct"
+    },
+    {
+      "protocol" : "blackhole",
+      "tag" : "block"
     }
   ],
-  "routing": {
-    "domainStrategy": "IPIfNonMatch",
-    "rules": [
+  "remarks" : "🇪🇺 Авто · Мобильная сеть",
+  "routing" : {
+    "balancers" : [
       {
-        "domain": ["geosite:private"],
-        "outboundTag": "direct",
-        "type": "field"
-      },
-      {
-        "domain": [
-          "domain:ozon.ru",
-          "domain:ozon.com",
-          "domain:ozonru.online",
-          "domain:wildberries.ru",
-          "domain:wb.ru",
-          "domain:wbx-cache-on.wbbasket.ru",
-          "domain:wbbasket.ru",
-          "domain:yandex.ru",
-          "domain:yandex.net",
-          "domain:yandex.com",
-          "domain:ya.ru",
-          "domain:yandexcloud.net",
-          "domain:mail.ru",
-          "domain:vk.com",
-          "domain:vk.ru",
-          "domain:vkontakte.ru",
-          "domain:vkuseraudio.net",
-          "domain:vkuservideo.net",
-          "domain:sberbank.ru",
-          "domain:sber.ru",
-          "domain:sberbank-online.ru",
-          "domain:sbrf.ru",
-          "domain:vtb.ru",
-          "domain:alfabank.ru",
-          "domain:alfa-bank.ru",
-          "domain:tinkoff.ru",
-          "domain:tbank.ru",
-          "domain:raiffeisen.ru",
-          "domain:gazprombank.ru",
-          "domain:rshb.ru",
-          "domain:gosuslugi.ru",
-          "domain:pgu.mos.ru",
-          "domain:mos.ru",
-          "domain:nalog.ru",
-          "domain:nalog.gov.ru",
-          "domain:avito.ru",
-          "domain:avito.st",
-          "domain:2gis.ru",
-          "domain:2gis.com",
-          "domain:cian.ru",
-          "domain:dns-shop.ru",
-          "domain:mvideo.ru",
-          "domain:citilink.ru",
-          "domain:eldorado.ru",
-          "domain:lamoda.ru",
-          "domain:rutube.ru",
-          "domain:kinopoisk.ru",
-          "domain:ivi.ru",
-          "domain:okko.tv",
-          "domain:megafon.ru",
-          "domain:mts.ru",
-          "domain:beeline.ru",
-          "domain:tele2.ru",
-          "domain:rzd.ru",
-          "domain:aeroflot.ru",
-          "domain:s7.ru",
-          "domain:pochta.ru",
-          "domain:cdek.ru",
-          "domain:boxberry.ru",
-          "domain:hh.ru",
-          "domain:delivery-club.ru",
-          "domain:samokat.ru",
-          "domain:sbermarket.ru",
-          "domain:mvd.ru",
-          "domain:egrul.nalog.ru"
+        "fallbackTag" : "proxy",
+        "selector" : [
+          "proxy",
+          "bypass"
         ],
-        "outboundTag": "direct",
-        "type": "field"
+        "strategy" : {
+          "settings" : {
+            "costs" : [
+              {
+                "match" : "^bypass(-[0-9]+)?$",
+                "regexp" : true,
+                "value" : 1000
+              }
+            ],
+            "expected" : 1,
+            "maxRTT" : "3s"
+          },
+          "type" : "leastPing"
+        },
+        "tag" : "balancer"
+      }
+    ],
+    "domainMatcher" : "hybrid",
+    "domainStrategy" : "IPIfNonMatch",
+    "rules" : [
+      {
+        "outboundTag" : "direct",
+        "port" : "25,110,143,465,587,993,995",
+        "type" : "field"
       },
       {
-        "ip": ["geoip:ru", "geoip:private"],
-        "outboundTag": "direct",
-        "type": "field"
+        "domain" : [
+          "geosite:category-ads"
+        ],
+        "enabled" : true,
+        "outboundTag" : "block",
+        "type" : "field"
       },
       {
-        "network": "tcp,udp",
-        "outboundTag": "vpn",
-        "type": "field"
+        "outboundTag" : "direct",
+        "protocol" : [
+          "bittorrent"
+        ],
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "geosite:private"
+        ],
+        "outboundTag" : "direct",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "balancer",
+        "ip" : [
+          "198.18.0.0\/15"
+        ],
+        "type" : "field"
+      },
+      {
+        "ip" : [
+          "geoip:private"
+        ],
+        "outboundTag" : "direct",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "balancer",
+        "network" : "tcp,udp",
+        "type" : "field"
       }
     ]
   }
